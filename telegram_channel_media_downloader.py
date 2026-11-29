@@ -143,13 +143,9 @@ READ_MEDIA = r"""viewerSelector => {
     const viewer = document.querySelector(viewerSelector);
     const content = viewer?.querySelector('.MediaViewerSlide--active .MediaViewerContent');
     if (!content) return null;
-    if (content.querySelector('.protector, .is-protected')) {
-        return { error: 'Telegram ограничил сохранение этого медиа.' };
-    }
 
     const video = content.querySelector('.VideoPlayer video');
-    // В настольном Web A Telegram разрешает перетаскивать только фото без защиты.
-    const photo = content.querySelector(':scope > div:first-child > img[draggable="true"]');
+    const photo = content.querySelector(':scope > div:first-child > img');
     const address = video ? (video.getAttribute('src') || video.currentSrc) : photo?.currentSrc;
     if (!address) return null;
     const url = new URL(address, location.href);
